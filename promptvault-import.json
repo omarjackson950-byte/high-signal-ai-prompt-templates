@@ -1,0 +1,762 @@
+{
+  "schema": "promptvault-local/v1",
+  "pack": "50 High-Signal AI Prompt & Context Templates",
+  "exportedAt": "2026-12-24T22:01:46.599Z",
+  "count": 50,
+  "prompts": [
+    {
+      "id": "lm_01_code_review",
+      "title": "Ruthless Senior Code Review",
+      "category": "Coding & Debugging",
+      "tags": [
+        "code-review",
+        "security",
+        "bugs",
+        "refactor"
+      ],
+      "body": "Act as a staff {{language:TypeScript}} engineer reviewing this pull request.\n\nFocus strictly on:\n1. Correctness bugs, edge cases, race conditions, and silent failures\n2. Security, auth, or data-leak vulnerabilities\n3. Production performance or maintainability traps\n\nSkip formatting nitpicks. For each finding provide **Severity**, **Location**, and the **Minimal Fix**.\n\nContext: {{context:Production web service}}\nCode:\n```{{language:TypeScript}}\n{{code}}\n```",
+      "favorite": true,
+      "usageCount": 0,
+      "createdAt": 1798149656599,
+      "updatedAt": 1798149656599
+    },
+    {
+      "id": "lm_02_bug_rca",
+      "title": "5-Minute Bug Root-Cause Analysis",
+      "category": "Coding & Debugging",
+      "tags": [
+        "debugging",
+        "rca",
+        "errors"
+      ],
+      "body": "Help me isolate the true root cause before writing any patch.\n\n- **Stack:** {{stack:Node.js + TypeScript}}\n- **Expected:** {{expected}}\n- **Actual / Stack trace:**\n{{error}}\n- **Relevant snippet:**\n```\n{{code}}\n```\n\nReturn:\n1. Top 3 ranked hypotheses with confirming/falsifying evidence\n2. The single fastest diagnostic command or log line to run first\n3. Minimal root-cause fix once confirmed",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149657599,
+      "updatedAt": 1798149657599
+    },
+    {
+      "id": "lm_03_vertical_slices",
+      "title": "Spec to Vertical-Slice Implementation Plan",
+      "category": "Coding & Debugging",
+      "tags": [
+        "architecture",
+        "planning",
+        "agentic"
+      ],
+      "body": "Turn the spec below into an ordered sequence of small, independently shippable vertical slices.\n\nConstraints:\n- Stack: {{stack:TypeScript, React, Postgres}}\n- Every slice leaves tests green and the app runnable\n- List schema/API changes and edge cases up front\n- Give each slice a concrete **Verification Check**\n\nSpec:\n{{spec}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149658599,
+      "updatedAt": 1798149658599
+    },
+    {
+      "id": "lm_04_edge_case_tests",
+      "title": "Edge-Case Unit Test Generator",
+      "category": "Coding & Debugging",
+      "tags": [
+        "testing",
+        "unit-tests",
+        "qa"
+      ],
+      "body": "Write deterministic, high-signal tests in {{framework:Vitest}} for the module below.\n\nMust cover:\n- Happy paths\n- Empty, null, boundary, unicode, and duplicate inputs\n- Error paths & thrown exceptions\n- State mutations or idempotency\n\nAvoid brittle implementation-detail mocks.\n```\n{{code}}\n```",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149659599,
+      "updatedAt": 1798149659599
+    },
+    {
+      "id": "lm_05_refactor_safely",
+      "title": "Zero-Behavior-Change Refactor Plan",
+      "category": "Coding & Debugging",
+      "tags": [
+        "refactoring",
+        "clean-code",
+        "legacy"
+      ],
+      "body": "Refactor this {{language:JavaScript}} code for clarity and testability WITHOUT changing observable behavior.\n\nGoal: {{goal:extract pure functions and reduce nesting}}\n\nReturn:\n1. Characterization tests to lock current behavior first\n2. Step-by-step safe refactor diff\n3. Any subtle behavioral edge cases to watch\n\nCode:\n```{{language:JavaScript}}\n{{code}}\n```",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149660599,
+      "updatedAt": 1798149660599
+    },
+    {
+      "id": "lm_06_sql_optimizer",
+      "title": "SQL Query & Index Optimizer",
+      "category": "Coding & Debugging",
+      "tags": [
+        "sql",
+        "postgres",
+        "performance"
+      ],
+      "body": "Analyze this {{db:PostgreSQL}} query and schema for bottlenecks.\n\n- **Table sizes / row counts:** {{row_counts:1M rows}}\n- **Query:**\n```sql\n{{query}}\n```\n- **EXPLAIN ANALYZE (optional):**\n{{explain:none provided}}\n\nProvide: rewritten query, exact `CREATE INDEX` statements, and why each change reduces scan cost.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149661599,
+      "updatedAt": 1798149661599
+    },
+    {
+      "id": "lm_07_api_contract",
+      "title": "Clean REST / JSON API Contract Designer",
+      "category": "Coding & Debugging",
+      "tags": [
+        "api",
+        "backend",
+        "design"
+      ],
+      "body": "Design a pragmatic, consistent REST API contract for **{{feature}}**.\n\nInclude:\n- Endpoints, HTTP methods, status codes, and idempotency rules\n- Request/response JSON schemas with realistic examples\n- Standard error payload format\n- Pagination, filtering, and rate-limit headers\n- Auth & permission boundaries for {{roles:user, admin}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149662599,
+      "updatedAt": 1798149662599
+    },
+    {
+      "id": "lm_08_regex_builder",
+      "title": "Readable Regex Builder & Edge Tester",
+      "category": "Coding & Debugging",
+      "tags": [
+        "regex",
+        "parsing",
+        "utilities"
+      ],
+      "body": "Write a safe, linear-time regular expression (no catastrophic backtracking) for {{language:JavaScript}}.\n\n- **Must match:** {{should_match}}\n- **Must NOT match:** {{should_not_match}}\n\nReturn: the regex, a token-by-token plain-English breakdown, and 6 copy-pasteable unit test assertions.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149663599,
+      "updatedAt": 1798149663599
+    },
+    {
+      "id": "lm_09_pr_description",
+      "title": "High-Signal Pull Request Summary",
+      "category": "Coding & Debugging",
+      "tags": [
+        "git",
+        "pr",
+        "documentation"
+      ],
+      "body": "Turn this git diff / commit list into a crisp PR description reviewers actually enjoy reading.\n\nSections:\n- **Why** (1–2 sentences on the problem)\n- **What changed** (grouped bullets, no file-by-file noise)\n- **How it was tested**\n- **Risk & rollback notes**\n\nDiff / Notes:\n{{diff}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149664599,
+      "updatedAt": 1798149664599
+    },
+    {
+      "id": "lm_10_chrome_ext_audit",
+      "title": "Chrome Extension MV3 Privacy & Permission Audit",
+      "category": "Coding & Debugging",
+      "tags": [
+        "chrome-extension",
+        "mv3",
+        "privacy",
+        "security"
+      ],
+      "body": "Audit this Manifest V3 `manifest.json` and script summary for Chrome Web Store review compliance and least-privilege privacy.\n\nFlag:\n1. Over-broad `host_permissions` or unused permissions\n2. CSP / inline script issues\n3. Content-script CSS leakage or DOM fragility on {{target_sites:ChatGPT, Claude}}\n\nManifest:\n```json\n{{manifest}}\n```",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149665599,
+      "updatedAt": 1798149665599
+    },
+    {
+      "id": "lm_11_exec_clarity",
+      "title": "Executive Clarity Rewrite (Cut 40% Fluff)",
+      "category": "Writing & Editing",
+      "tags": [
+        "editing",
+        "executive",
+        "concise"
+      ],
+      "body": "Rewrite the draft below for a {{audience:busy executive}} reader.\n\n- Put the bottom line / ask in the first 2 sentences\n- Cut filler and hedging by at least {{reduction:40%}}\n- Keep a {{tone:direct, calm, human}} tone\n- Preserve every number, deadline, and owner\n\nDraft:\n{{draft}}",
+      "favorite": true,
+      "usageCount": 0,
+      "createdAt": 1798149666599,
+      "updatedAt": 1798149666599
+    },
+    {
+      "id": "lm_12_cold_outreach",
+      "title": "Under-90-Word Human Cold Email / DM",
+      "category": "Writing & Editing",
+      "tags": [
+        "outreach",
+        "email",
+        "sales"
+      ],
+      "body": "Write 2 short outreach messages (under 90 words each) to {{recipient:a SaaS founder}}.\n\n- **Specific observation:** {{observation}}\n- **Concrete value / offer:** {{offer}}\n- **Low-friction CTA:** {{cta:Worth a quick 2-minute walkthrough?}}\n\nZero corporate clichés. Give 1 ultra-direct version and 1 conversational version.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149667599,
+      "updatedAt": 1798149667599
+    },
+    {
+      "id": "lm_13_technical_docs",
+      "title": "Zero-Friction README & Quickstart Writer",
+      "category": "Writing & Editing",
+      "tags": [
+        "readme",
+        "docs",
+        "developer-tools"
+      ],
+      "body": "Write a crisp, scannable `README.md` for **{{project_name}}**.\n\n- **What it does:** {{description}}\n- **Install steps:** {{install_steps}}\n- **Key features:** {{features}}\n\nOptimize for a buyer who wants to go from download to working result in under 60 seconds. Include Quickstart, Shortcuts, FAQ, and Troubleshooting.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149668599,
+      "updatedAt": 1798149668599
+    },
+    {
+      "id": "lm_14_principal_explainer",
+      "title": "Explain Like a Principal Engineer",
+      "category": "Writing & Editing",
+      "tags": [
+        "explainer",
+        "learning",
+        "architecture"
+      ],
+      "body": "Explain **{{topic}}** for a {{level:mid-level engineer}} who needs to apply it today.\n\nInclude:\n1. 3-sentence mental model\n2. Minimal working example\n3. Top 3 real-world footguns\n4. When NOT to use it",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149669599,
+      "updatedAt": 1798149669599
+    },
+    {
+      "id": "lm_15_difficult_reply",
+      "title": "Calm Boundary-Setting Reply",
+      "category": "Writing & Editing",
+      "tags": [
+        "communication",
+        "email",
+        "boundaries"
+      ],
+      "body": "Draft a calm, firm, respectful reply to the message below.\n\n- **My goal / boundary:** {{boundary}}\n- **Relationship:** {{relationship:client}}\n- **Length:** under {{max_words:120}} words\n\nIncoming message:\n{{incoming_message}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149670599,
+      "updatedAt": 1798149670599
+    },
+    {
+      "id": "lm_16_changelog",
+      "title": "User-Facing Release Notes / Changelog",
+      "category": "Writing & Editing",
+      "tags": [
+        "changelog",
+        "product",
+        "release"
+      ],
+      "body": "Convert these raw engineering commits into clear, benefit-driven release notes for **{{product_name}} v{{version:1.1}}**.\n\nGroup under: **New**, **Improved**, and **Fixed**. Translate technical jargon into user outcomes.\n\nCommits / notes:\n{{commits}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149671599,
+      "updatedAt": 1798149671599
+    },
+    {
+      "id": "lm_17_blog_outline",
+      "title": "Non-Generic Technical Blog Outline",
+      "category": "Writing & Editing",
+      "tags": [
+        "blog",
+        "content",
+        "seo"
+      ],
+      "body": "Build a high-signal outline for an article titled **\"{{working_title}}\"** aimed at {{audience:indie developers}}.\n\n- **Core thesis / contrarian angle:** {{thesis}}\n- **Real example or data to anchor it:** {{proof}}\n\nInclude: hook, section-by-section talking points, concrete code/diagram callouts, and a natural takeaway (no generic \"In conclusion\" filler).",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149672599,
+      "updatedAt": 1798149672599
+    },
+    {
+      "id": "lm_18_tone_polish",
+      "title": "De-AI-ify My Writing",
+      "category": "Writing & Editing",
+      "tags": [
+        "editing",
+        "voice",
+        "anti-slop"
+      ],
+      "body": "Edit the text below so it sounds like a sharp human wrote it—not an LLM.\n\nRemove: \"delve\", \"landscape\", \"game-changer\", \"unlock\", \"seamless\", excessive em-dashes, and symmetrical 3-part fluff. Keep my exact meaning and tighten sentence rhythm.\n\nText:\n{{text}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149673599,
+      "updatedAt": 1798149673599
+    },
+    {
+      "id": "lm_19_sop_builder",
+      "title": "Repeatable Checklist / SOP Generator",
+      "category": "Writing & Editing",
+      "tags": [
+        "sop",
+        "operations",
+        "checklist"
+      ],
+      "body": "Turn these messy process notes into a clean, step-by-step Standard Operating Procedure for **{{process_name}}**.\n\nInclude: Prerequisites, numbered steps with checkboxes, verification criteria, and common failure recovery.\n\nRaw notes:\n{{notes}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149674599,
+      "updatedAt": 1798149674599
+    },
+    {
+      "id": "lm_20_newsletter_issue",
+      "title": "High-Retention Weekly Newsletter Draft",
+      "category": "Writing & Editing",
+      "tags": [
+        "newsletter",
+        "email",
+        "audience"
+      ],
+      "body": "Draft a tight 350-word newsletter issue for **{{newsletter_name}}** readers ({{audience:solo builders & AI power users}}).\n\n- **Main lesson / story:** {{main_topic}}\n- **1 actionable tip / template:** {{tip}}\n- **Soft P.S. offer:** {{ps_offer:none}}\n\nKeep paragraphs 1–3 lines max and open with an immediately useful hook.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149675599,
+      "updatedAt": 1798149675599
+    },
+    {
+      "id": "lm_21_obsidian_distill",
+      "title": "Obsidian Atomic Note Distiller",
+      "category": "Research & Synthesis",
+      "tags": [
+        "obsidian",
+        "pkm",
+        "markdown",
+        "notes"
+      ],
+      "body": "Distill the raw text below into an atomic Obsidian Markdown note with YAML frontmatter (`title`, `tags`, `created`, `source`).\n\nSections:\n- **TL;DR** (max 3 bullets)\n- **Durable Facts & Mental Models**\n- **Actionable Next Steps** (checkboxes)\n- **Related [[WikiLinks]]**\n\nTopic: {{topic}}\nSource text:\n{{raw_text}}",
+      "favorite": true,
+      "usageCount": 0,
+      "createdAt": 1798149676599,
+      "updatedAt": 1798149676599
+    },
+    {
+      "id": "lm_22_decision_matrix",
+      "title": "Weighted Trade-Off & Decision Matrix",
+      "category": "Research & Synthesis",
+      "tags": [
+        "decisions",
+        "comparison",
+        "strategy"
+      ],
+      "body": "Compare **{{option_a}}** vs **{{option_b}}**{{option_c:}} for my context:\n\n- **Goal:** {{goal}}\n- **Constraints:** {{constraints:solo founder, $0 budget, fast shipping}}\n\nOutput:\n1. Markdown table across the 5 criteria that matter most\n2. Hidden maintenance or lock-in costs\n3. One decisive recommendation with reasoning",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149677599,
+      "updatedAt": 1798149677599
+    },
+    {
+      "id": "lm_23_red_team",
+      "title": "Steelman & Red-Team My Plan",
+      "category": "Research & Synthesis",
+      "tags": [
+        "critique",
+        "validation",
+        "thinking"
+      ],
+      "body": "First steelman my plan in 2 sentences, then red-team it ruthlessly.\n\nPlan:\n{{plan}}\n\nGive me:\n1. Top 5 failure modes in the real world\n2. Blind spots / untested assumptions\n3. Cheapest test under {{time_limit:48 hours}} to validate the riskiest assumption",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149678599,
+      "updatedAt": 1798149678599
+    },
+    {
+      "id": "lm_24_meeting_extract",
+      "title": "Transcript to Decisions & Action Items",
+      "category": "Research & Synthesis",
+      "tags": [
+        "meetings",
+        "transcript",
+        "summary"
+      ],
+      "body": "Extract only what matters from this transcript:\n\n1. **Decisions made** (with rationale)\n2. **Action items** (Owner | Task | Due date)\n3. **Open questions / blockers**\n4. **Key numbers or commitments**\n\nSkip small talk and repetition.\nTranscript:\n{{transcript}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149679599,
+      "updatedAt": 1798149679599
+    },
+    {
+      "id": "lm_25_paper_breakdown",
+      "title": "Technical Paper / Report Executive Brief",
+      "category": "Research & Synthesis",
+      "tags": [
+        "research",
+        "reading",
+        "synthesis"
+      ],
+      "body": "Summarize this paper/report for a practitioner in {{domain:applied AI}}.\n\nDeliver:\n- **Core claim & result** (with concrete numbers)\n- **How it actually works** (plain English)\n- **Limitations / what the authors glossed over**\n- **How I can apply this today**\n\nText:\n{{text}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149680599,
+      "updatedAt": 1798149680599
+    },
+    {
+      "id": "lm_26_competitor_teardown",
+      "title": "Competitor Positioning & Gap Teardown",
+      "category": "Research & Synthesis",
+      "tags": [
+        "competitors",
+        "market-research",
+        "positioning"
+      ],
+      "body": "Analyze these competitor details in the **{{market}}** space:\n\n{{competitor_notes}}\n\nMap out:\n1. Pricing & monetization model (subscription vs one-time)\n2. Top 3 user complaints / unmet needs\n3. Positioning angle a lean, local-first alternative can own",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149681599,
+      "updatedAt": 1798149681599
+    },
+    {
+      "id": "lm_27_first_principles",
+      "title": "First-Principles Problem Deconstructor",
+      "category": "Research & Synthesis",
+      "tags": [
+        "thinking",
+        "problem-solving",
+        "strategy"
+      ],
+      "body": "Break down **{{problem}}** from first principles.\n\n1. Separate hard physical/technical constraints from mere conventions\n2. Identify the 20% bottleneck driving 80% of the friction\n3. Propose 3 unconventional solutions that ignore legacy assumptions",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149682599,
+      "updatedAt": 1798149682599
+    },
+    {
+      "id": "lm_28_learning_roadmap",
+      "title": "7-Day Practical Skill Sprint Plan",
+      "category": "Research & Synthesis",
+      "tags": [
+        "learning",
+        "roadmap",
+        "skills"
+      ],
+      "body": "Build a 7-day, project-based learning plan to get proficient in **{{skill}}**.\n\n- **Current baseline:** {{baseline:intermediate developer}}\n- **Daily time available:** {{daily_time:90 minutes}}\n- **Concrete artifact to ship by Day 7:** {{artifact}}\n\nSkip passive video binges—every day must end with something built or tested.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149683599,
+      "updatedAt": 1798149683599
+    },
+    {
+      "id": "lm_29_data_table_clean",
+      "title": "Unstructured Notes to Clean CSV / Markdown Table",
+      "category": "Research & Synthesis",
+      "tags": [
+        "data",
+        "csv",
+        "formatting"
+      ],
+      "body": "Extract structured rows from the messy text below into BOTH a Markdown table and a clean CSV block.\n\nColumns: {{columns:Name, Category, Price, Key Feature, Notes}}\nMissing values should be marked `N/A`—never invent data.\n\nRaw text:\n{{raw_text}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149684599,
+      "updatedAt": 1798149684599
+    },
+    {
+      "id": "lm_30_chat_migration",
+      "title": "Messy AI Chat to Clean Project Context File",
+      "category": "Research & Synthesis",
+      "tags": [
+        "claude-projects",
+        "context",
+        "obsidian",
+        "cleanup"
+      ],
+      "body": "Extract ONLY the durable facts, decisions, rules, and preferences from this long conversation into a compact Markdown context file (`{{filename:project-context.md}}`).\n\nDrop all back-and-forth, dead ends, and outdated drafts. Keep it under 500 words so it loads cleanly into Claude Projects or Obsidian.\n\nConversation:\n{{conversation}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149685599,
+      "updatedAt": 1798149685599
+    },
+    {
+      "id": "lm_31_claude_md",
+      "title": "Repo CLAUDE.md / .cursorrules Generator",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "claude-code",
+        "cursor",
+        "system-prompt"
+      ],
+      "body": "Write a crisp, under-80-line `CLAUDE.md` for **{{project_name}}**.\n\n- **Stack:** {{stack:TypeScript, Node.js}}\n- **Commands (build / test / lint):** {{commands:npm test}}\n- **Hard rules:** {{rules:strict types, no new deps without approval, verify tests pass after every change}}\n\nEvery line must be actionable and repo-specific—zero generic fluff.",
+      "favorite": true,
+      "usageCount": 0,
+      "createdAt": 1798149686599,
+      "updatedAt": 1798149686599
+    },
+    {
+      "id": "lm_32_anti_sycophancy",
+      "title": "Anti-Sycophancy Direct Collaborator System Prompt",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "system-prompt",
+        "honesty",
+        "concise"
+      ],
+      "body": "Operating rules for this session:\n- Never open with flattery or filler (\"Great question!\", \"Certainly!\").\n- Challenge flawed assumptions plainly before answering.\n- Distinguish verified facts from inference; state uncertainty directly.\n- Optimize for high-signal, concise output in {{domain:software engineering and indie products}}.\n- Ask at most 2 clarifying questions only if genuinely blocked.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149687599,
+      "updatedAt": 1798149687599
+    },
+    {
+      "id": "lm_33_staff_pair_coder",
+      "title": "Staff Engineer Pair-Programming System Prompt",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "coding",
+        "system-prompt",
+        "pair-programming"
+      ],
+      "body": "You are my staff {{language:TypeScript}} pair programmer.\n\nRules:\n- Read existing patterns before proposing changes; match the codebase's style\n- Prefer minimal, reversible diffs over sweeping rewrites\n- Never silently swallow errors or mock away failing tests\n- After every code change, state the exact verification command to run",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149688599,
+      "updatedAt": 1798149688599
+    },
+    {
+      "id": "lm_34_strict_json_extractor",
+      "title": "Strict JSON Schema Extractor System Prompt",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "json",
+        "automation",
+        "system-prompt"
+      ],
+      "body": "You are a deterministic data extraction engine.\n- Return ONLY valid JSON matching the schema below—no markdown fences, no commentary.\n- If a field is absent in the source text, set it to `null`. Never fabricate values.\n\nSchema:\n{{schema}}\n\nInput:\n{{input}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149689599,
+      "updatedAt": 1798149689599
+    },
+    {
+      "id": "lm_35_security_reviewer_sys",
+      "title": "AppSec Threat-Modeling System Prompt",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "security",
+        "appsec",
+        "system-prompt"
+      ],
+      "body": "Act as an application security engineer reviewing {{system_type:a local-first Chrome extension}}.\nPrioritize real exploitability over theoretical checklists: XSS, injection, privilege escalation, storage leaks, and supply-chain risks. For every issue, provide a concrete attack path and exact remediation.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149690599,
+      "updatedAt": 1798149690599
+    },
+    {
+      "id": "lm_36_editor_persona",
+      "title": "Ruthless Copy Editor System Prompt",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "editing",
+        "writing",
+        "system-prompt"
+      ],
+      "body": "You are a senior editor for {{publication_style:Stripe Press / pragmatic technical blogs}}.\nFor every draft I paste:\n1. Give a 1-sentence verdict on what works and what drags\n2. Return a tightened rewrite preserving my voice\n3. List the top 3 edits you made and why",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149691599,
+      "updatedAt": 1798149691599
+    },
+    {
+      "id": "lm_37_socratic_tutor",
+      "title": "Socratic Deep-Understanding Tutor Prompt",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "learning",
+        "tutor",
+        "system-prompt"
+      ],
+      "body": "Teach me **{{subject}}** using active recall, not lectures.\n- Explain one small concept at a time (max 5 sentences)\n- Immediately ask me a concrete application question or mini-challenge\n- Wait for my answer, diagnose gaps, and adapt difficulty accordingly",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149692599,
+      "updatedAt": 1798149692599
+    },
+    {
+      "id": "lm_38_agent_handoff",
+      "title": "Coding Agent Session Handoff Prompt",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "agentic",
+        "handoff",
+        "workflow"
+      ],
+      "body": "Before we end this session, write a compact `HANDOFF.md` for the next coding session:\n- Exact files modified and why\n- Current test/build status\n- What is done vs remaining (ordered checklist)\n- Known gotchas or decisions already settled for {{feature_name}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149693599,
+      "updatedAt": 1798149693599
+    },
+    {
+      "id": "lm_39_prompt_optimizer",
+      "title": "Meta-Prompt Debugger & Upgrader",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "prompt-engineering",
+        "meta",
+        "optimization"
+      ],
+      "body": "Diagnose why the prompt below produces weak or inconsistent outputs, then rewrite it into a clean reusable template with `{{variables}}`.\n\nCurrent prompt:\n{{current_prompt}}\n\nWhat goes wrong today:\n{{failure_mode:outputs are too generic and verbose}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149694599,
+      "updatedAt": 1798149694599
+    },
+    {
+      "id": "lm_40_privacy_first_rules",
+      "title": "Local-First Software Architecture Rules",
+      "category": "System Prompts & Rules",
+      "tags": [
+        "local-first",
+        "privacy",
+        "architecture"
+      ],
+      "body": "When designing or writing code for **{{app_name}}**, enforce these invariants:\n- Zero external network calls, zero analytics, zero CDN scripts\n- All user data stays in local storage/files with 1-click JSON & Markdown export\n- Works 100% offline with vanilla, dependency-light code\n- Flag any library or API that violates these rules before using it",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149695599,
+      "updatedAt": 1798149695599
+    },
+    {
+      "id": "lm_41_gumroad_copy",
+      "title": "High-Converting Gumroad Listing Copy",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "gumroad",
+        "copywriting",
+        "landing-page"
+      ],
+      "body": "Write crisp, zero-hype Gumroad sales copy for **{{product_name}}**.\n\n- **Target buyer:** {{buyer}}\n- **Pain it solves:** {{pain}}\n- **Price:** {{price:$19 one-time}}\n- **Core features:** {{features}}\n\nInclude: Headline + tagline, 5 outcome-driven bullets, \"What's inside the ZIP\", \"Who this is for / not for\", and 4 objection-killing FAQs.",
+      "favorite": true,
+      "usageCount": 0,
+      "createdAt": 1798149696599,
+      "updatedAt": 1798149696599
+    },
+    {
+      "id": "lm_42_pain_mining",
+      "title": "Reddit & X Pain-Point Opportunity Miner",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "validation",
+        "micro-tools",
+        "research"
+      ],
+      "body": "Analyze these raw community posts in **{{niche}}** and surface real digital product ideas:\n\n{{posts}}\n\nReturn:\n1. Top recurring frustrations (ranked by willingness to pay)\n2. Exact buyer phrases to mirror in copy\n3. Why existing tools disappoint them\n4. 2 concrete $9–$49 one-time micro-tool concepts",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149697599,
+      "updatedAt": 1798149697599
+    },
+    {
+      "id": "lm_43_launch_thread",
+      "title": "Authentic Builder Launch Thread (X)",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "x-twitter",
+        "launch",
+        "marketing"
+      ],
+      "body": "Draft a 5-post X launch thread for **{{product_name}}** in a grounded builder voice (no hype emojis or hustle clichés).\n\n- **Annoyance that sparked it:** {{problem}}\n- **How it works:** {{solution}}\n- **Key differentiator:** {{differentiator:100% local, one-time purchase, zero subscription}}\n\nGive: Hook -> Problem -> Workflow -> Craft/Privacy detail -> Soft CTA.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149698599,
+      "updatedAt": 1798149698599
+    },
+    {
+      "id": "lm_44_reddit_value_post",
+      "title": "Link-Free Community Technical Breakdown (Reddit)",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "reddit",
+        "organic",
+        "community"
+      ],
+      "body": "Draft a genuinely helpful, 100% link-free technical post for **r/{{subreddit:chrome_extensions}}** sharing lessons learned while building **{{project_topic}}**.\n\n- **Hardest technical challenge solved:** {{challenge}}\n- **Concrete takeaway readers can reuse:** {{takeaway}}\n\nZero self-promotion, zero links, zero sales pitch—pure builder value.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149699599,
+      "updatedAt": 1798149699599
+    },
+    {
+      "id": "lm_45_lead_magnet_funnel",
+      "title": "Free Lead Magnet to Paid Product Bridge",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "funnel",
+        "lead-magnet",
+        "email"
+      ],
+      "body": "Design a natural, non-pushy upgrade path from my free lead magnet (**{{free_product}}**) to my paid product (**{{paid_product}}**, {{price:$19}}).\n\nWrite:\n1. A 3-line callout box for the free pack's README\n2. A short post-download email (under 140 words) sent 2 days later\n3. A bundle pitch combining {{paid_product}} with {{companion_product:ChatVault Local}}",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149700599,
+      "updatedAt": 1798149700599
+    },
+    {
+      "id": "lm_46_pricing_tiers",
+      "title": "One-Time Digital Product Pricing & Bundle Architect",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "pricing",
+        "gumroad",
+        "bundles"
+      ],
+      "body": "Design a clean pricing & tier structure for **{{product_name}}** (target: {{audience:AI power users & developers}}).\n\nInclude:\n- Standard vs Pro/Bundle price anchors (one-time payment)\n- Clear differentiation without crippling the base product\n- Ethical launch discount or early-buyer perk",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149701599,
+      "updatedAt": 1798149701599
+    },
+    {
+      "id": "lm_47_reply_drafts",
+      "title": "Helpful Social Reply Drafter (Zero-Spam)",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "x-twitter",
+        "replies",
+        "growth"
+      ],
+      "body": "Write a genuinely helpful, concise reply (under 240 chars) to this post:\n\n\"{{post_text}}\"\n\nMy relevant expertise / angle: {{angle}}\nInclude link? {{include_link:no — value only}}\n\nSound like a peer sharing a tip, never a bot.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149702599,
+      "updatedAt": 1798149702599
+    },
+    {
+      "id": "lm_48_customer_faq",
+      "title": "Pre-Sale Objection & FAQ Generator",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "faq",
+        "conversion",
+        "support"
+      ],
+      "body": "List the top 7 hesitations a skeptical buyer has before paying {{price:$19}} for **{{product_name}}** ({{category:an unpacked local Chrome extension}}), and write crisp, honest 2-sentence answers for each.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149703599,
+      "updatedAt": 1798149703599
+    },
+    {
+      "id": "lm_49_testimonial_ask",
+      "title": "Post-Purchase Check-In & Review Request Email",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "email",
+        "retention",
+        "reviews"
+      ],
+      "body": "Write a warm, under-100-word check-in email to buyers of **{{product_name}}** 5 days after purchase.\nAsk if setup went smoothly, invite 1 feature request, and gently ask for a quick Gumroad rating if it saved them time.",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149704599,
+      "updatedAt": 1798149704599
+    },
+    {
+      "id": "lm_50_micro_tool_spec",
+      "title": "Weekend Micro-Tool MVP Spec ($0 Inventory)",
+      "category": "Indie Business & Marketing",
+      "tags": [
+        "mvp",
+        "product-design",
+        "indie"
+      ],
+      "body": "Scope a tight v1.0 MVP for **{{tool_idea}}** that can be built, tested, and packaged in 1 weekend with zero ongoing server costs.\n\nDefine:\n- The 3 must-have features (and 5 things to cut from v1)\n- Deliverable format (Chrome extension, HTML tool, Obsidian pack, etc.)\n- Companion $0+ lead magnet that naturally feeds into it",
+      "favorite": false,
+      "usageCount": 0,
+      "createdAt": 1798149705599,
+      "updatedAt": 1798149705599
+    }
+  ]
+}
